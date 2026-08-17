@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOFI GAME</title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    color:#00ff88;
+    font-family:"Courier New", monospace;
+    text-align:center;
+    overflow:hidden;
+}
+
+.pixel{
+    text-shadow:4px 4px #003300;
+}
+
+#menu,#niveles{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+h1{
+    font-size:70px;
+}
+
+button{
+    font-size:30px;
+    padding:15px 40px;
+    margin:15px;
+    border:4px solid #00ff88;
+    background:#111;
+    color:#00ff88;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#00ff88;
+    color:black;
+}
+
+#niveles{
+    display:none;
+    overflow:auto;
+    padding-top:40px;
+}
+
+.titulo{
+    font-size:60px;
+    margin-bottom:30px;
+}
+
+.nivel{
+    border:4px solid #00ff88;
+    margin:15px;
+    padding:20px;
+    width:300px;
+    background:#111;
+}
+
+.nombre{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.estado{
+    font-size:18px;
+    color:yellow;
+}
+</style>
+</head>
+<body>
+
+<div id="menu">
+    <h1 class="pixel">SOFI GAME</h1>
+
+    <button onclick="abrirJuego()">JUEGA</button>
+    <button onclick="alert('GAME OVER')">MUERE</button>
+</div>
+
+<div id="niveles">
+    <div class="titulo pixel">NIVELES NUEVOS</div>
+
+    <div class="nivel">
+        <div class="nombre">NIVE</div>
+        <div class="estado">NIVEL NUEVO</div>
+    </div>
+
+    <div class="nivel">
+        <div class="nombre">RUN</div>
+        <div class="estado">NIVEL NUEVO</div>
+    </div>
+
+    <div class="nivel">
+        <div class="nombre">ROBA UN BRAINROT</div>
+        <div class="estado">NIVEL NUEVO</div>
+    </div>
+
+    <div class="nivel">
+        <div class="nombre">BOSQUE</div>
+        <div class="estado">NIVEL NUEVO</div>
+    </div>
+
+    <div class="nivel">
+        <div class="nombre">FUN</div>
+        <div class="estado">NIVEL NUEVO</div>
+    </div>
+
+    <div class="nivel">
+        <div class="nombre">PISOS FLOTANTES</div>
+        <div class="estado">NICEL NUEVO</div>
+    </div>
+</div>
+
+<script>
+function abrirJuego(){
+    document.getElementById("menu").style.display="none";
+    document.getElementById("niveles").style.display="flex";
+}
+
+// Música 8-bit sencilla
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+const audioCtx = new AudioContext();
+
+function beep(freq,time){
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = "square";
+    osc.frequency.value = freq;
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start();
+
+    gain.gain.setValueAtTime(0.05,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audioCtx.currentTime + time
+    );
+
+    osc.stop(audioCtx.currentTime + time);
+}
+
+document.body.addEventListener("click",()=>{
+    beep(440,0.15);
+    setTimeout(()=>beep(660,0.15),200);
+    setTimeout(()=>beep(880,0.15),400);
+},{once:true});
+</script>
+
+</body>
+</html>
